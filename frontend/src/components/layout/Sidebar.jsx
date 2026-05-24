@@ -1,41 +1,66 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 const navLinks = [
-  { href: "#", icon: "explore", label: "Discover", active: false },
-  { href: "#", icon: "auto_stories", label: "Stories", active: false },
-  { href: "#", icon: "hub", label: "The Bond", active: false },
+  { href: "/discover",  icon: "explore",     label: "Discover" },
+  { href: "/stories",   icon: "auto_stories", label: "Stories" },
+  { href: "/the-bond",  icon: "hub",          label: "The Bond" },
 ];
 
 export default function Sidebar() {
+  const pathname = usePathname();
+
   return (
     <aside className="hidden lg:flex flex-col h-screen border-r border-outline-variant w-[320px] sticky top-0 z-40 bg-background justify-between p-8">
       {/* Top: wordmark + nav */}
       <div>
-        <h1 className="font-display-lg text-display-lg text-on-background leading-none tracking-tighter mb-4">
-          BANDHUU
-        </h1>
+        <Link href="/">
+          <h1 className="font-display-lg text-display-lg text-on-background leading-none tracking-tighter mb-4 hover:text-primary transition-colors duration-200">
+            BANDHUU
+          </h1>
+        </Link>
         <p className="font-label-caps text-label-caps text-on-surface-variant tracking-widest">
           EST. 2024
         </p>
 
         <nav className="mt-20 flex flex-col gap-6">
-          {navLinks.map(({ href, icon, label }) => (
-            <a
-              key={label}
-              href={href}
-              className="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface hover-sophisticated flex items-center gap-4 py-2 px-4 rounded"
-            >
-              <span className="material-symbols-outlined text-[20px] opacity-70">{icon}</span>
-              {label}
-            </a>
-          ))}
+          {navLinks.map(({ href, icon, label }) => {
+            const isActive = pathname === href;
+            return (
+              <Link
+                key={label}
+                href={href}
+                className={`font-label-caps text-label-caps flex items-center gap-4 py-2 px-4 rounded transition-all duration-200 ${
+                  isActive
+                    ? "text-primary font-bold border-b-2 border-primary w-fit"
+                    : "text-on-surface-variant hover:text-on-surface hover-sophisticated"
+                }`}
+              >
+                <span
+                  className={`material-symbols-outlined text-[20px] ${isActive ? "" : "opacity-70"}`}
+                >
+                  {icon}
+                </span>
+                {label}
+              </Link>
+            );
+          })}
 
-          {/* Active "Join" link */}
-          <a
-            href="#"
-            className="font-label-caps text-label-caps text-primary font-bold flex items-center gap-4 w-fit py-2 px-4 border-b-2 border-primary"
+          <Link
+            href="/"
+            className={`font-label-caps text-label-caps flex items-center gap-4 w-fit py-2 px-4 font-bold transition-all duration-200 ${
+              pathname === "/"
+                ? "text-primary border-b-2 border-primary"
+                : "text-on-surface-variant hover:text-on-surface hover-sophisticated rounded"
+            }`}
           >
-            <span className="material-symbols-outlined text-[20px]">person_add</span>
+            <span className={`material-symbols-outlined text-[20px] ${pathname === "/" ? "" : "opacity-70"}`}>
+              person_add
+            </span>
             Join
-          </a>
+          </Link>
         </nav>
       </div>
 
@@ -52,25 +77,28 @@ export default function Sidebar() {
         </div>
 
         <div className="flex flex-col gap-10">
-          <button className="w-full py-4 border border-on-background font-label-caps text-label-caps hover:bg-primary hover:border-primary hover:text-white transition-all duration-300 rounded tracking-widest">
+          <Link
+            href="/start-your-bond"
+            className="w-full py-4 border border-on-background font-label-caps text-label-caps hover:bg-primary hover:border-primary hover:text-white transition-all duration-300 rounded tracking-widest text-center block"
+          >
             Start Your Bond
-          </button>
+          </Link>
 
           <div className="flex gap-8">
-            <a
-              href="#"
+            <Link
+              href="/archive"
               className="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2"
             >
               <span className="material-symbols-outlined text-[16px]">history</span>
               Archive
-            </a>
-            <a
-              href="#"
+            </Link>
+            <Link
+              href="/terms"
               className="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2"
             >
               <span className="material-symbols-outlined text-[16px]">gavel</span>
               Legal
-            </a>
+            </Link>
           </div>
         </div>
       </div>
